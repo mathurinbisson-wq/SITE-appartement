@@ -456,7 +456,7 @@ let AM = Number(new URLSearchParams(location.search).get('amenagement')) || 0;  
 // V2 : canapé 2,20 m ; propositions : canapé-lit couchage 140 (1,65 x 0,95 m hors tout)
 const Q = new URLSearchParams(location.search), COMPARE = Q.get('compare') === '1';
 let GENS = Q.get('personnes') === '1';
-const LABEL = { 4: 'Option A · banquette d\'angle + table ronde Ø 110', 5: 'Option B · banquette mur du fond + table 140 × 80', 7: 'Option C · banquette mur chambre + table 120 × 80', 8: 'Option B · disposition de l\'annonce : canapé côté cuisine, TV en face' };   // proposition 2 et ses variantes banquette A (4), B (5), C (6)
+const LABEL = { 4: 'Option A · banquette d\'angle + table ronde Ø 110', 5: 'Option B · banquette mur du fond + table 140 × 80', 7: 'Option C · banquette mur chambre + table 120 × 80', 9: 'Option D · salon de B + banquette d\'angle et table ronde Ø 110', 8: 'Option B · disposition de l\'annonce : canapé côté cuisine, TV en face' };   // proposition 2 et ses variantes banquette A (4), B (5), C (6)
 // personnes assises (mannequins aux proportions réelles : assise 46-47 cm, avant-bras posés sur la table à 75 cm)
 function person(x, z, tx, tz, top, bottom, skin, hair) {
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = Math.atan2(x - tx, z - tz); F.add(g);
@@ -481,6 +481,7 @@ const PEOPLE = [[0x3d4f6b, 0x2b2b2b, 0xe0b899, 0x3b2a1e], [0xc9b79a, 0x4a4a3a, 0
 const SEATS = {
   4: [[4.2, 4.45, 4.2, 3.73], [3.52, 3.8, 4.2, 3.8], [5.02, 3.95, 4.2, 3.73], [4.63, 2.99, 4.2, 3.73]],
   5: [[4.55, 4.45, 4.55, 3.88], [5.25, 4.45, 5.25, 3.88], [4.55, 3.12, 4.55, 3.88], [5.25, 3.12, 5.25, 3.88]],
+  9: [[4.2, 4.45, 4.2, 3.73], [3.52, 3.8, 4.2, 3.8], [5.02, 3.95, 4.2, 3.73], [4.63, 2.99, 4.2, 3.73]],
   8: [[3.52, 3.7, 4.05, 3.7], [3.52, 4.3, 4.05, 4.3], [4.7, 3.7, 4.05, 3.7], [4.7, 4.3, 4.05, 4.3]],
   7: [[3.52, 3.7, 4.05, 3.7], [3.52, 4.3, 4.05, 4.3], [4.7, 3.7, 4.05, 3.7], [4.7, 4.3, 4.05, 4.3]],
 };
@@ -489,8 +490,8 @@ let sejourObjs = [];
 function buildSejour() {
   const f0 = F.children.length, s0 = scene.children.length;
 const SOFA = [{ x0: 3.3, x1: 4.2, z0: 1.53, z1: 3.73 }, { x0: 3.3, x1: 4.25, z0: 2.2, z1: 3.85 }, { x0: 3.3, x1: 4.25, z0: 1.3, z1: 2.95 }, { x0: 3.3, x1: 4.25, z0: 2.0, z1: 3.65 }, { x0: 3.3, x1: 4.25, z0: 1.2, z1: 2.85 }][AM >= 4 ? 4 : AM];
-const SB = AM === 8;   // option B : canapé 2 places contre la cuisine, TV en face sur le mur de la chambre
-if (SB) Object.assign(SOFA, { x0: 3.3, x1: 4.18, z0: 1.6, z1: 3.1 });   // construit côté chambre puis retourné (dos à x 6,30)   // variantes : canapé collé côté porte de la chambre
+const SB = AM === 8 || AM === 9;   // 9 = option D : même salon que B, coin repas de A ; option B : canapé 2 places contre la cuisine, TV en face sur le mur de la chambre
+if (SB) Object.assign(SOFA, AM === 9 ? { x0: 3.3, x1: 4.25, z0: 1.57, z1: 3.17 } : { x0: 3.3, x1: 4.18, z0: 1.6, z1: 3.1 });   // D : canapé-lit 140 (160 x 95 hors tout), une fois retourné z 1,53 → 3,13, à 2 cm de l'encadrement SdB   // construit côté chambre puis retourné (dos à x 6,30)   // variantes : canapé collé côté porte de la chambre
 const BANQ = AM === 2 || AM >= 4;
 const SOFA_CZ = (SOFA.z0 + SOFA.z1) / 2;
 const sofaN = F.children.length;
@@ -508,14 +509,14 @@ if (SB) { const g = new THREE.Group(); F.children.slice(sofaN).forEach((c) => g.
 // meuble TV noyer cannelé 0,90 x 0,40 x 0,50 m collé au chambranle de la porte de la salle de bains, TV 80 cm (0,80 x 0,47 m) posée dessus
 if (SB) {
   // option B : meuble bas suspendu noyer cannelé 1,40 x 0,40 x 0,40 m le long du mur de la chambre (z 1,39 → 2,79), TV 55" (1,23 x 0,71) fixée au mur dans un cadre noyer
-  const z0 = 1.39, z1 = 2.79, xf = 3.68, zc = 2.09;   // 1,40 m rapproché du coin : 25 cm après le retour de mur, 56 cm avant la banquette
+  const z0 = AM === 9 ? 1.4 : 1.39, z1 = z0 + 1.4, xf = 3.68, zc = z0 + 0.7;   // B : 25 cm après le retour de mur ; D : 26 cm après le retour, 60 cm avant la banquette d'angle (début 3,40)
   fb(3.28, 0.2, z0, xf, 0.6, z1, P.noyer);
   for (let z = z0 + 0.02; z < z1 - 0.01; z += 0.035) fb(xf, 0.22, z, xf + 0.006, 0.58, z + 0.004, std(0x2e1d10, 0.6));
   fb(3.28, 0.98, zc - 0.68, 3.31, 1.83, zc + 0.68, P.noyer);
   fb(3.31, 1.05, zc - 0.615, 3.34, 1.76, zc + 0.615, M.black);
   noShadow(fb(3.34, 1.062, zc - 0.603, 3.341, 1.748, zc + 0.603, M.blackGlass));
-  fm(new THREE.CylinderGeometry(0.07, 0.05, 0.22, 24), P.terracotta, 3.48, 0.71, 2.62);
-  [[1.49, 0x8a3b2a], [1.54, 0xd9cfb8], [1.58, 0x2f4a3a]].forEach(([z, c]) => fb(3.36, 0.6, z, 3.6, 0.64, z + 0.04, std(c, 0.8)));
+  fm(new THREE.CylinderGeometry(0.07, 0.05, 0.22, 24), P.terracotta, 3.48, 0.71, z1 - 0.17);
+  [[z0 + 0.1, 0x8a3b2a], [z0 + 0.15, 0xd9cfb8], [z0 + 0.19, 0x2f4a3a]].forEach(([z, c]) => fb(3.36, 0.6, z, 3.6, 0.64, z + 0.04, std(c, 0.8)));
   // tableau au-dessus du canapé, sur le conduit
   const t = fm(new THREE.PlaneGeometry(0.6, 0.8), std(0xffffff, 0.85, 0, { map: tableauTex }), 6.272, 1.7, 2.72); t.rotation.y = -Math.PI / 2;
   fb(6.275, 1.28, 2.4, 6.3, 2.12, 3.04, P.noyer);
@@ -535,7 +536,7 @@ bmin(6.42, 0, 1.59, 6.6, H, 2.32, M.wall);
 bmin(6.408, 0, 1.59, 6.42, 0.12, 2.32, M.trim);
 // tapis laine écru 1,6 x 2,2 m, glissé sous l'avant du canapé
 {
-  const rug = SB ? fm(new THREE.PlaneGeometry(1.4, 2.0), P.wool, 4.75, 0.006, 2.35) : AM >= 4 ? fm(new THREE.PlaneGeometry(1.3, 1.7), P.wool, 4.6, 0.006, SOFA_CZ) : AM ? fm(new THREE.PlaneGeometry(1.5, 1.8), P.wool, 4.6, 0.006, SOFA_CZ) : fm(new THREE.PlaneGeometry(1.6, 2.2), P.wool, 4.65, 0.006, 2.63);
+  const rug = AM === 9 ? fm(new THREE.PlaneGeometry(1.4, 1.7), P.wool, 4.8, 0.006, 2.2) : SB ? fm(new THREE.PlaneGeometry(1.4, 2.0), P.wool, 4.75, 0.006, 2.35) : AM >= 4 ? fm(new THREE.PlaneGeometry(1.3, 1.7), P.wool, 4.6, 0.006, SOFA_CZ) : AM ? fm(new THREE.PlaneGeometry(1.5, 1.8), P.wool, 4.6, 0.006, SOFA_CZ) : fm(new THREE.PlaneGeometry(1.6, 2.2), P.wool, 4.65, 0.006, 2.63);
   rug.rotation.x = -Math.PI / 2; rug.userData.floor = true; rug.castShadow = false;
 }
 // variantes banquette : bout de canapé travertin Ø 0,36 m au lieu d'une table basse
@@ -546,7 +547,7 @@ if (AM === 4 && false) {   // retiré : la place sert à la banquette d'angle et
 }
 // table basse ronde en travertin : Ø 0,70 m (V2) ou Ø 0,60 m (propositions)
 if (AM < 4 || SB) {
-  const [r, x, z] = SB ? [0.3, 4.8, 2.35] : AM ? [0.3, 4.85, SOFA_CZ] : [0.35, 4.9, 2.63];
+  const [r, x, z] = AM === 9 ? [0.3, 4.85, 2.2] : SB ? [0.3, 4.8, 2.35] : AM ? [0.3, 4.85, SOFA_CZ] : [0.35, 4.9, 2.63];
   fm(new THREE.CylinderGeometry(r, r, 0.045, 64), P.travertin, x, 0.37, z);
   fm(new THREE.CylinderGeometry(0.15, 0.15, 0.35, 40), P.travertin, x, 0.175, z);
   fm(new THREE.CylinderGeometry(0.11, 0.11, 0.02, 32), std(0x2e5a3a, 0.4), x - 0.07, 0.405, z - 0.08);  // livre
@@ -668,10 +669,15 @@ if (AM === 1) {
   for (const x of [3.45, 4.51]) for (const z of [3.52, 4.08]) fm(new THREE.CylinderGeometry(0.018, 0.018, 0.71, 10), M.chrome, x, 0.355, z);
   pendant(3.98, 3.8);
   for (const x of [3.68, 4.28]) dinChair(x, 3.2, x, 4);
-} else if (AM === 4) {
+} else if (AM === 4 || AM === 9) {
   // A : banquette d'angle (1,27 m sur le mur du fond + 0,80 m le long de la chambre), assise 46 cm, profondeur 45, socle en retrait de 10 cm ;
   // table ronde Ø 1,10 (86 cm de pourtour par convive) qui déborde de 8 cm sur les assises ; 2 chaises côté pièce
-  wall('z', 6.51, 0.93, 1.59, 0.18, [[1.07, 1.59, 1.2, 2.13]]); fb(6.38, 1.2, 1.07, 6.66, 1.23, 1.59, P.noyer);   // passe-plat d'origine
+  if (AM === 9) {
+    // D : passe-plat remplacé par un muret bar ouvert jusqu'au plafond (0,66 m, de 0,93 à 1,59) ; plateau noyer à 1,05 m, débord de 20 cm côté séjour
+    bmin(6.42, 0, 0.93, 6.6, 1.02, 1.59, M.wall); bmin(6.41, 0, 0.93, 6.42, 0.12, 1.59, M.trim);
+    fb(6.22, 1.02, 0.9, 6.66, 1.06, 1.59, P.noyer);
+    fm(new THREE.CylinderGeometry(0.06, 0.045, 0.16, 24), P.terracotta, 6.45, 1.14, 1.4);
+  } else { wall('z', 6.51, 0.93, 1.59, 0.18, [[1.07, 1.59, 1.2, 2.13]]); fb(6.38, 1.2, 1.07, 6.66, 1.23, 1.59, P.noyer); }   // passe-plat d'origine
   fb(3.33, 0, 4.3, 4.45, 0.12, 4.6, M.black); fb(3.33, 0, 3.5, 3.63, 0.12, 4.3, M.black);
   fb(3.28, 0.12, 4.2, 4.55, 0.4, 4.65, P.noyer); fb(3.28, 0.12, 3.4, 3.73, 0.4, 4.2, P.noyer);
   rbox(1.25, 0.07, 0.43, 0.03, P.olive, 3.915, 0.435, 4.425); rbox(0.43, 0.07, 0.78, 0.03, P.olive, 3.505, 0.435, 3.8);
@@ -987,6 +993,7 @@ if (COMPARE) {
     4: ['Banquette d\'angle 127 + 80 cm, assise 46 × 45', 'Table ronde Ø 110 : 86 cm de pourtour par convive', '2 chaises cannées 46 × 46 (une pliante, rangée sur la patère quand on est 2-3)', '1,28 m derrière la chaise côté salle de bains'],
     5: ['Banquette 140 cm sur le mur du fond (2 × 70 cm)', 'Table noyer 140 × 80, débord de 8 cm sur l\'assise', '2 chaises face à la banquette, 75 cm pour reculer', '93 cm entre la table et la porte de la salle de bains'],
     8: ['Canapé 2 places 155 × 88 dos à la cuisine, passe-plat conservé', 'TV 55" fixée au mur de la chambre, meuble bas noyer 140 × 40, détaché du retour de mur et de la banquette', 'Table basse travertin Ø 60 : 2,7 m entre l\'écran et les yeux', 'Coin repas du C : banquette 127 cm + table 120 × 80'],
+    9: ['Canapé-lit 140 (160 × 95) dos à la cuisine, à 2 cm de la porte SdB', 'Passe-plat remplacé par un muret bar noyer à 1,05 m, ouvert jusqu\'au plafond', 'Meuble TV noyer 140 à 26 cm du retour de mur, TV 55" murale centrée au-dessus', 'Coin repas de A : banquette d\'angle 127 + 80, table ronde Ø 110', '60 cm entre le meuble TV et la banquette'],
     7: ['Banquette 127 cm contre la chambre (2 × 63 cm)', 'Table noyer 120 × 80, débord de 8 cm sur l\'assise', '2 chaises en face, 75 cm pour reculer', 'puis 1,33 m de passage jusqu\'au mur de la salle de bains'],
   };
   const camState = () => [doll ? 1 : 0, ...camera.position.toArray(), yaw, pitch, camera.fov, ...controls.target.toArray()].map((v) => +(+v).toFixed(3)).join(',');
@@ -996,7 +1003,7 @@ if (COMPARE) {
   const p = document.createElement('div'); p.id = 'compare'; p.style.cssText = css; document.body.append(p);
   function render() {
     p.innerHTML = `<div style="font:600 12px system-ui;letter-spacing:.08em;color:#786c5f;margin-bottom:8px">COIN REPAS · 4 PERSONNES</div>
-      <div>${[4, 8, 7].map((a) => `<button data-am="${a}" style="${btn}background:${a === AM ? '#62683c;color:#fff' : '#e8e1d5;color:#26211c'}">${{ 4: 'A', 8: 'B', 7: 'C' }[a]}</button>`).join('')}</div>
+      <div>${[4, 8, 7, 9].map((a) => `<button data-am="${a}" style="${btn}background:${a === AM ? '#62683c;color:#fff' : '#e8e1d5;color:#26211c'}">${{ 4: 'A', 8: 'B', 7: 'C', 9: 'D' }[a]}</button>`).join('')}</div>
       <div style="font:600 15px system-ui;margin:4px 0 6px">${LABEL[AM] || ''}</div>
       <ul style="margin:0 0 10px;padding-left:18px">${(INFO[AM] || []).map((t) => `<li>${t}</li>`).join('')}</ul>
       <button id="cmpGens" style="${btn}background:#e8e1d5;color:#26211c">${GENS ? 'Retirer les personnes' : 'Asseoir 4 personnes'}</button>

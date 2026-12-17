@@ -184,10 +184,87 @@ window.APPART = [
   "sub": "Canapé, TV et coin repas",
   "versions": [
    {
+    "id": "salon-d",
+    "name": "Option D · salon B + coin repas A",
+    "date": "17 déc.",
+    "latest": true,
+    "specs": [
+     "Canapé-lit 140 (160 × 95) dos à la cuisine, à 2 cm de la porte SdB",
+     "Muret bar noyer h. 1,05 ouvert à la place du passe-plat",
+     "TV 55\" murale sur meuble noyer 140, 60 cm avant la banquette",
+     "Banquette d’angle 127 + 80, table ronde Ø 110"
+    ],
+    "model": "maquettes/balade.html?amenagement=9&piece=sejour",
+    "images": [
+     {
+      "full": "img/salon-d-rendu-00.jpg",
+      "thumb": "img/salon-d-rendu-00.jpg",
+      "kind": "rendu",
+      "label": "Depuis la porte-fenêtre",
+      "people": false,
+      "w": 1344,
+      "h": 756
+     },
+     {
+      "full": "img/salon-d-rendu-01.jpg",
+      "thumb": "img/salon-d-rendu-01.jpg",
+      "kind": "rendu",
+      "label": "Depuis la porte-fenêtre",
+      "people": true,
+      "w": 1344,
+      "h": 756
+     },
+     {
+      "full": "img/salon-d-rendu-02.jpg",
+      "thumb": "img/salon-d-rendu-02.jpg",
+      "kind": "rendu",
+      "label": "Le coin repas",
+      "people": false,
+      "w": 1344,
+      "h": 756
+     },
+     {
+      "full": "img/salon-d-rendu-03.jpg",
+      "thumb": "img/salon-d-rendu-03.jpg",
+      "kind": "rendu",
+      "label": "Le coin repas",
+      "people": true,
+      "w": 1344,
+      "h": 756
+     },
+     {
+      "full": "img/salon-d-rendu-04.jpg",
+      "thumb": "img/salon-d-rendu-04.jpg",
+      "kind": "rendu",
+      "label": "Le bar et la cuisine",
+      "people": null,
+      "w": 1344,
+      "h": 756
+     },
+     {
+      "full": "img/salon-d-rendu-05.jpg",
+      "thumb": "img/salon-d-rendu-05.jpg",
+      "kind": "rendu",
+      "label": "Depuis l’entrée",
+      "people": null,
+      "w": 1344,
+      "h": 756
+     },
+     {
+      "full": "img/salon-d-plan-11.jpg",
+      "thumb": "img/salon-d-plan-11.jpg",
+      "kind": "plan",
+      "label": "Plan coté",
+      "people": null,
+      "w": 1600,
+      "h": 900
+     }
+    ]
+   },
+   {
     "id": "salon-b",
     "name": "Option B · disposition de l’annonce",
     "date": "16 déc.",
-    "latest": true,
     "specs": [
      "Canapé 2 places 155 dos à la cuisine, passe-plat conservé",
      "TV 55\" murale en face, meuble bas noyer 140 près du coin",
@@ -290,8 +367,17 @@ window.APPART = [
       "h": 756
      },
      {
-      "full": "img/salon-a-plan-09.jpg",
-      "thumb": "img/salon-a-plan-09.jpg",
+      "full": "img/salon-a-rendu-04.jpg",
+      "thumb": "img/salon-a-rendu-04.jpg",
+      "kind": "rendu",
+      "label": "La TV et la cuisine",
+      "people": null,
+      "w": 1344,
+      "h": 756
+     },
+     {
+      "full": "img/salon-a-plan-10.jpg",
+      "thumb": "img/salon-a-plan-10.jpg",
       "kind": "plan",
       "label": "Plan coté",
       "people": null,
